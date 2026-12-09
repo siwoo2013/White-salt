@@ -26,9 +26,11 @@ for(const [dir,type] of [['공지','notice'],['자료','resource']]){
 board.sort((a,b)=>b.number-a.number||a.type.localeCompare(b.type)||a.title.localeCompare(b.title,'ko'));
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
 for(const entry of fs.readdirSync(root)){
- if(['dist','node_modules','.git','scripts','.github'].includes(entry))continue;
+ if(['dist','node_modules','.git','scripts','.github','render.yaml','data'].includes(entry)||entry.startsWith('README')||entry==='IMAGE_GUIDE.md'||(entry.startsWith('.')&&entry!=='.nojekyll'))continue;
  fs.cpSync(path.join(root,entry),path.join(out,entry),{recursive:true});
 }
 fs.mkdirSync(path.join(out,'data'),{recursive:true});
+fs.copyFileSync(path.join(root,'data','pages.json'),path.join(out,'data','pages.json'));
 fs.writeFileSync(path.join(out,'data/board.json'),JSON.stringify(board,null,2),'utf8');
 console.log('Built site, '+board.length+' board entries');
+require('./seo-build')(root,out,board);

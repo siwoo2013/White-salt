@@ -34,3 +34,13 @@ V11을 기반으로 고객센터 이미지·구글폼 연결·법인명 표기 �
 - 스와이프 안내: 세로 터치와 관성 스크롤 중 숨김, 종료 후 0.7초 대기
 - 페이지 전환 퀵배너 1.5초 유지
 - HTML JS/CSS 쿼리 버전 v=16으로 변경해 모바일 캐시 갱신
+
+## V18 — 검색 최적화 (SEO)
+- 별도 관리자/로그인 추가 없음. 기존 editor.html 및 TXT 게시판 방식 유지.
+- Render 설정은 기존 그대로: Build Command `node scripts/build-site.js`, Publish Directory `dist`.
+- 빌드마다 9개 메뉴 × 한국어/영어 = 18개 정적 HTML, sitemap.xml, robots.txt 자동 생성. 기존 `index.html?page=...&lang=en` 링크는 브라우저에서 새 주소로 이동합니다.
+- 검색 수집 허용, 편집기는 robots meta noindex 처리 (접근 제어가 아닙니다). 홈페이지 및 메뉴별 제목·설명·canonical·hreflang·OG·기업 구조화 데이터 적용.
+- 네이버/구글 소유확인 코드: `data/seo.json`의 `naverVerification`, `googleVerification` 값에 발급된 meta 태그의 content 값만 입력 후 커밋. 이미 소유확인한 경우 기존 인증값을 유지해야 합니다. 빈 값은 태그를 생성하지 않습니다. URL 변경 시 `siteUrl` 수정.
+- 사이트맵 제출: https://white-salt.onrender.com/sitemap.xml
+- 이미지: 기본 화면은 WebP 사용, 기존 JPG/PNG도 호환용으로 압축 보존. 기본 이미지 교체 시 동일 이름의 .webp 파일도 함께 교체하세요. SNS 대표 이미지는 JPG 유지.
+- 기업 정보 및 제품·연혁은 V17 원문 유지. 실제 정보·공개 권한은 배포 전 확인하세요. 검색 등록 및 순위는 보장되지 않습니다.
