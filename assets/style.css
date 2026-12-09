@@ -170,3 +170,6 @@
 .board-body p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;margin:0 0 14px}
 .board-download{margin:4px 8px 4px 0;max-width:100%;overflow-wrap:anywhere}.board-empty{padding:40px 12px;text-align:center;color:#6d8290}
 @media(max-width:700px){.board-summary{gap:8px;padding:15px 2px}.board-summary strong{font-size:14px}.board-category{font-size:11px}.board-body{padding:16px}}
+
+/* V18.4: semantic extraction wrapper without a new layout box. */
+#page-content { display: contents; }
